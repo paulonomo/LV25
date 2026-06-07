@@ -1,0 +1,108 @@
+#include <iostream>
+#include <queue>
+#include <string>
+#include <vectors>
+using namespace std;
+//Paulo Nomo Nemi, 1.RM
+
+void a_maxelement();
+void a_minelement();
+void a_accumulate();
+void b_garaza();
+
+class Automobil {
+public:
+    string ime;
+    string registacija;
+    int godina;
+};
+
+int main()
+{
+    //Marta Topolnjak, 1. RM
+
+    //a_maxelement();
+    //a_minelement();
+    //a_accumulate();
+    
+    b_garaza();
+
+    return 0;
+}
+
+void a_maxelement() {
+    int n; cin >> n;
+    queue<int> red;
+    
+    for (int i = 0;i < n;i++) {
+        int broj; cin >> broj;
+        red.push(broj);
+    }
+
+    int najveci = red.front();
+
+    while (!red.empty()) {
+        najveci = max(najveci, red.front());
+        red.pop();
+    }
+
+    cout << najveci;
+}
+
+void a_minelement() {
+    int n; cin >> n;
+    queue<int> red;
+
+    for (int i = 0;i < n;i++) {
+        int broj; cin >> broj;
+        red.push(broj);
+    }
+
+    int najmanji = red.front();
+
+    while (!red.empty()) {
+        najmanji = min(najmanji, red.front());
+        red.pop();
+    }
+
+    cout << najmanji;
+}
+
+void a_accumulate() {
+    int n; cin >> n;
+    queue<int> red;
+
+    for (int i = 0;i < n;i++) {
+        int broj; cin >> broj;
+        red.push(broj);
+    }
+
+    int suma = 0;
+
+    while (!red.empty()) {
+        suma += red.front();
+        red.pop();
+    }
+
+    cout << suma;
+}
+
+
+void b_garaza() {
+    Automobil auto1, auto2, auto3, auto4, auto5;
+    cout << "Upisi podatke o autu: Ime, Registacija, Godina\n";
+    cin >> auto1.ime >> auto1.registacija >> auto1.godina;
+    cin >> auto2.ime >> auto2.registacija >> auto2.godina;
+    cin >> auto3.ime >> auto3.registacija >> auto3.godina;
+    cin >> auto4.ime >> auto4.registacija >> auto4.godina;
+    cin >> auto5.ime >> auto5.registacija >> auto5.godina;
+
+    vector<Automobil> garaza;
+    garaza.push_back(auto1);
+    garaza.push_back(auto2);
+    garaza.push_back(auto3);
+    garaza.push_back(auto4);
+    garaza.push_back(auto5);
+
+
+}
